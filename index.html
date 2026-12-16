@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">可譽中學應用程式入口 Portal</title>
+  
+  <!-- 引入 Google Fonts & FontAwesome v6 免費圖示 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* 現代活潑配色與變數 */
+    :root {
+      --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --text-main: #2c3e50;
+      --text-muted: #606f7b;
+      
+      /* 活力雙色漸變：可譽藍 -> 翡翠綠 */
+      --primary-gradient: linear-gradient(135deg, #005a9c 0%, #00a896 100%);
+      
+      /* 三個卡片專屬的明亮漸變背景（用於 Icon 容器，100% 相容穩定） */
+      --icon-bg-1: linear-gradient(135deg, rgba(37, 99, 235, 0.15) 0%, rgba(29, 78, 216, 0.15) 100%);
+      --icon-color-1: #2563eb;
+      
+      --icon-bg-2: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(217, 119, 6, 0.15) 100%);
+      --icon-color-2: #d97706;
+      
+      --icon-bg-3: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(5, 150, 105, 0.15) 100%);
+      --icon-color-3: #059669;
+      
+      --shadow: 0 10px 30px -10px rgba(0, 90, 156, 0.1);
+      --shadow-hover: 0 20px 40px -15px rgba(0, 90, 156, 0.25);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        --card-bg: rgba(30, 41, 59, 0.8);
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        
+        --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+        
+        --icon-bg-1: linear-gradient(135deg, rgba(59, 130, 246, 0.25) 0%, rgba(96, 165, 250, 0.25) 100%);
+        --icon-color-1: #60a5fa;
+        
+        --icon-bg-2: linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(251, 191, 36, 0.25) 100%);
+        --icon-color-2: #fbbf24;
+        
+        --icon-bg-3: linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(52, 211, 153, 0.25) 100%);
+        --icon-color-3: #34d399;
+        
+        --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+        --shadow-hover: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    /* 基礎重置 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      transition: background 0.5s ease, color 0.3s ease;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 右上角語言切換按鈕 */
+    .lang-switcher-container {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 10;
+    }
+
+    .lang-btn {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid rgba(156, 163, 175, 0.2);
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(8px);
+    }
+
+    .lang-btn:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: var(--shadow-hover);
+      border-color: #00a896;
+    }
+
+    .lang-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* 頂部 Header */
+    header {
+      text-align: center;
+      margin-top: 3rem;
+      margin-bottom: 3.5rem;
+      max-width: 600px;
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.75rem;
+      letter-spacing: 1.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    header h1 i {
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* App Drawer 網格佈局 */
+    .app-drawer {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      width: 100%;
+      max-width: 1000px;
+      margin-bottom: auto;
+    }
+
+    /* App 卡片現代設計 */
+    .app-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 2.5rem 1.75rem;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(12px);
+    }
+
+    /* 卡片懸停效果 */
+    .app-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: var(--shadow-hover);
+      background: rgba(255, 255, 255, 0.98);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .app-card:hover {
+        background: rgba(30, 41, 59, 0.95);
+        border-color: rgba(59, 130, 246, 0.3);
+      }
+    }
+
+    /* 懸停時，讓裡面的圖示產生微旋轉放大動效 */
+    .app-card:hover .app-icon {
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    /* App 專屬彩色漸變圖示容器 */
+    .app-icon-wrapper {
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.75rem;
+      transition: transform 0.3s ease;
+    }
+
+    /* 各個卡片獨立綁定 Icon 漸層與顏色 */
+    .app-card:nth-child(1) .app-icon-wrapper {
+      background: var(--icon-bg-1);
+    }
+    .app-card:nth-child(1) .app-icon {
+      color: var(--icon-color-1);
+    }
+
+    .app-card:nth-child(2) .app-icon-wrapper {
+      background: var(--icon-bg-2);
+    }
+    .app-card:nth-child(2) .app-icon {
+      color: var(--icon-color-2);
+    }
+
+    .app-card:nth-child(3) .app-icon-wrapper {
+      background: var(--icon-bg-3);
+    }
+    .app-card:nth-child(3) .app-icon {
+      color: var(--icon-color-3);
+    }
+
+    .app-icon {
+      font-size: 2.5rem;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* App 標題與說明 */
+    .app-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+
+    .app-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      min-height: 2.8rem; /* 防止中英文切換長度不一造成卡片高度晃動 */
+    }
+
+    /* 頁尾資訊 */
+    footer {
+      margin-top: 5rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* 響應式佈局適配 */
+    @media (max-width: 480px) {
+      .lang-switcher-container {
+        position: static;
+        margin-bottom: 1.5rem;
+      }
+      header {
+        margin-top: 0;
+        margin-bottom: 2.5rem;
+      }
+      .app-drawer {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      header h1 {
+        font-size: 1.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 右上角語言切換 -->
+  <div class="lang-switcher-container">
+    <button class="lang-btn" onclick="toggleLanguage()">
+      <i class="fa-solid fa-globe"></i>
+      <span id="lang-btn-text">English</span>
+    </button>
+  </div>
+
+  <!-- 學校與 Portal 標題 -->
+  <header>
+    <h1><i class="fa-solid fa-shapes"></i> Ho Yu App Portal</h1>
+    <p id="portal-subtitle">可譽中學 — 教師行政工具箱</p>
+  </header>
+
+  <!-- App Drawer 網格區域 -->
+  <main class="app-drawer">
+
+    <!-- 應用程式 1：英文試卷資料庫 -->
+    <a href="https://checheungc.github.io/hycengpaper/" class="app-card" target="_blank">
+      <div class="app-icon-wrapper">
+        <i class="fa-solid fa-database app-icon"></i>
+      </div>
+      <div class="app-title" id="app1-title">試卷資料庫</div>
+      <div class="app-desc" id="app1-desc">搜尋、儲存及管理本校英文科試卷，支援標籤與完成度報告。</div>
+    </a>
+
+    <!-- 應用程式 2：代課追蹤器 -->
+    <a href="https://checheungc.github.io/2627llysubtrack/" class="app-card" target="_blank">
+      <div class="app-icon-wrapper">
+        <i class="fa-solid fa-person-chalkboard app-icon"></i>
+      </div>
+      <div class="app-title" id="app2-title">代課追蹤器</div>
+      <div class="app-desc" id="app2-desc">即時記錄及查詢每日代課老師安排，提升校務調配效率。</div>
+    </a>
+
+    <!-- 應用程式 3：提升班名單 -->
+    <a href="https://checheungc.github.io/hycengremedial/" class="app-card" target="_blank">
+      <div class="app-icon-wrapper">
+        <i class="fa-solid fa-chart-line app-icon"></i>
+      </div>
+      <div class="app-title" id="app3-title">提升班名單</div>
+      <div class="app-desc" id="app3-desc">編排與匯出各級提升班學生名單，串聯後端試算表自動化處理。</div>
+    </a>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer>
+    <p>&copy; 2026 <span id="footer-school-name">可譽中學</span>. All Rights Reserved.</p>
+  </footer>
+
+  <!-- 雙語切換引擎 -->
+  <script>
+    // 1. 定義中英文對照字典
+    const translations = {
+      zh: {
+        pageTitle: "可譽中學應用程式入口 Portal",
+        subtitle: "可譽中學 — 教師行政工具箱",
+        btnText: "English",
+        app1Title: "試卷資料庫",
+        app1Desc: "搜尋、儲存及管理本校英文科試卷，支援標籤與完成度報告。",
+        app2Title: "代課追蹤器",
+        app2Desc: "即時記錄及查詢每日代課老師安排，提升校務調配效率。",
+        app3Title: "提升班名單",
+        app3Desc: "編排與匯出各級提升班學生名單，串聯後端試算表自動化處理。",
+        footerSchool: "可譽中學"
+      },
+      en: {
+        pageTitle: "Ho Yu College App Portal",
+        subtitle: "Ho Yu College — Teacher Administration Portal",
+        btnText: "中文",
+        app1Title: "Exam Database",
+        app1Desc: "Search, store, and manage English exam papers with autocomplete tags and completion reports.",
+        app2Title: "Substitute Tracker",
+        app2Desc: "Real-time logger and tracker for daily substitute teacher arrangements to boost school efficiency.",
+        app3Title: "Remedial Class List",
+        app3Desc: "Arrange and export students' remedial class groupings integrated with Google Sheets.",
+        footerSchool: "Ho Yu College"
+      }
+    };
+
+    // 2. 取得當前語言（優先取 localStorage，再取瀏覽器預設，最後預設繁中）
+    let currentLang = localStorage.getItem('portal_lang');
+    if (!currentLang) {
+      const browserLang = navigator.language || navigator.userLanguage;
+      currentLang = (browserLang && browserLang.startsWith('en')) ? 'en' : 'zh';
+    }
+
+    // 3. 渲染語言（加入 el 安全校驗，防止 ID 不對應時程式崩潰）
+    function renderLanguage(lang) {
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      
+      setTxt('page-title', translations[lang].pageTitle);
+      setTxt('portal-subtitle', translations[lang].subtitle);
+      setTxt('lang-btn-text', translations[lang].btnText);
+      
+      setTxt('app1-title', translations[lang].app1Title);
+      setTxt('app1-desc', translations[lang].app1Desc);
+      
+      setTxt('app2-title', translations[lang].app2Title);
+      setTxt('app2-desc', translations[lang].app2Desc);
+      
+      setTxt('app3-title', translations[lang].app3Title);
+      setTxt('app3-desc', translations[lang].app3Desc);
+      
+      setTxt('footer-school-name', translations[lang].footerSchool);
+    }
+
+    // 4. 切換語言按鈕點擊
+    function toggleLanguage() {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      localStorage.setItem('portal_lang', currentLang);
+      renderLanguage(currentLang);
+    }
+
+    // 5. 初始化渲染
+    renderLanguage(currentLang);
+  </script>
+</body>
+</html>

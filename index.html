@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="page-title">可譽中學應用程式入口 Portal</title>
-  
+  <title id="page-title">Ho Yu English Toolbox</title>
   <!-- 引入 Google Fonts & FontAwesome v6 免費圖示 -->
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -20,7 +19,7 @@
       /* 活力雙色漸變：可譽藍 -> 翡翠綠 */
       --primary-gradient: linear-gradient(135deg, #005a9c 0%, #00a896 100%);
       
-      /* 三個卡片專屬的明亮漸變背景（用於 Icon 容器，100% 相容穩定） */
+      /* 三個卡片專屬的明亮漸變背景 */
       --icon-bg-1: linear-gradient(135deg, rgba(37, 99, 235, 0.15) 0%, rgba(29, 78, 216, 0.15) 100%);
       --icon-color-1: #2563eb;
       
@@ -288,7 +287,7 @@
 
   <!-- 學校與 Portal 標題 -->
   <header>
-    <h1><i class="fa-solid fa-shapes"></i> Ho Yu App Portal</h1>
+    <h1><i class="fa-solid fa-shapes"></i> <span id="portal-title">Ho Yu English Toolbox</span></h1>
     <p id="portal-subtitle">可譽中學 — 教師行政工具箱</p>
   </header>
 
@@ -334,7 +333,8 @@
     // 1. 定義中英文對照字典
     const translations = {
       zh: {
-        pageTitle: "可譽中學應用程式入口 Portal",
+        pageTitle: "Ho Yu English Toolbox",
+        portalTitle: "Ho Yu English Toolbox",
         subtitle: "可譽中學 — 教師行政工具箱",
         btnText: "English",
         app1Title: "試卷資料庫",
@@ -346,7 +346,8 @@
         footerSchool: "可譽中學"
       },
       en: {
-        pageTitle: "Ho Yu College App Portal",
+        pageTitle: "Ho Yu English Toolbox",
+        portalTitle: "Ho Yu English Toolbox",
         subtitle: "Ho Yu College — Teacher Administration Portal",
         btnText: "中文",
         app1Title: "Exam Database",
@@ -374,6 +375,7 @@
       };
       
       setTxt('page-title', translations[lang].pageTitle);
+      setTxt('portal-title', translations[lang].portalTitle);
       setTxt('portal-subtitle', translations[lang].subtitle);
       setTxt('lang-btn-text', translations[lang].btnText);
       
